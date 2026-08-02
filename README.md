@@ -20,10 +20,3 @@ The project is built incrementally, with separate module files for each lab week
 | `input_program.txt` | Sample source program used by the early standalone modules (not used by the final handler). |
 
 ---
-
-## 🚀 How to Run
-
-### 1. Run the Full Integrated Pipeline (Recommended)
-
-```bash
-python sic_xe_system_handler.py
