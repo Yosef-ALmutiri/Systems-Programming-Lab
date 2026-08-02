@@ -130,6 +130,10 @@ def run_pass2(lines, SYMTAB):
                 code = "".join(f"{ord(c):02X}" for c in operand[2:-1])
                 stream.append((LOCCTR, code))
                 LOCCTR += len(operand[2:-1])
+            elif operand.startswith("X'") and operand.endswith("'"):
+                code = operand[2:-1]
+                stream.append((LOCCTR, code))
+                LOCCTR += len(code) // 2
             continue
 
         if opcode == "END":
