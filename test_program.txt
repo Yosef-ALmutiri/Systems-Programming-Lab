@@ -1,0 +1,13 @@
+PROG     START   2000
+FIRST    LDA     #5
+         STA     @RESULT,X
+         COMP    NUM1
+         JEQ     NUM1
+         BASE    NUM2
+         +JSUB   SUBR
+NUM1     WORD    10
+NUM2     WORD    20
+RESULT   RESW    1
+BUFFER   RESB    5
+SUBR     RESW    1
+         END     FIRST

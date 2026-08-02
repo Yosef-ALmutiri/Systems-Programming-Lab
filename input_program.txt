@@ -1,0 +1,4 @@
+COPY     START    1000
+FIRST    LDA      #3
+         STCH     @BUFFER,X
+         END      FIRST
