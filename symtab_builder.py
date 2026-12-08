@@ -15,7 +15,7 @@ def main():
     for line in lines:
         if not line.strip() or line.strip().startswith('.'):
             continue
-        
+
         if line[0] == ' ' or line[0] == '\t':
             parts = line.split()
             label = ""
@@ -32,10 +32,10 @@ def main():
             if label:
                 SYMTAB[label] = hex(LOCCTR)[2:].upper().zfill(4)
             continue
-        
+
         current_address = LOCCTR
         hex_address = hex(current_address)[2:].upper().zfill(4)
-        
+
         if label:
             if label in SYMTAB:
                 print(f"*** ERROR: Duplicate Symbol {label} found at address {hex_address}.")
@@ -52,10 +52,12 @@ def main():
             if operand.startswith("C'") and operand.endswith("'"):
                 chars = operand[2:-1]
                 LOCCTR += len(chars)
+            elif operand.startswith("X'") and operand.endswith("'"):
+                LOCCTR += len(operand[2:-1]) // 2
         elif opcode == "END":
-            break 
+            break
         else:
-            LOCCTR += 3 
+            LOCCTR += 4 if opcode.startswith("+") else 3
 
     print("==========================================")
     print("          GENERATED SYMBOL TABLE          ")

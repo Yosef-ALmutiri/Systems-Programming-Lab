@@ -73,6 +73,8 @@ def main():
         elif opcode == "BYTE":
             if operand.startswith("C'") and operand.endswith("'"):
                 LOCCTR += len(operand[2:-1])
+            elif operand.startswith("X'") and operand.endswith("'"):
+                LOCCTR += len(operand[2:-1]) // 2
             continue
 
         elif opcode == "END":
