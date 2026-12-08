@@ -30,7 +30,7 @@ def build_text_records(object_code_stream):
             close_record()
             continue
 
-        code_len = len(obj_code) // 2  
+        code_len = len(obj_code) // 2
 
         if record_bytes + code_len > MAX_RECORD_BYTES:
             close_record()
@@ -95,7 +95,7 @@ def main():
         start_address,
         exec_address,
         object_code_stream,
-        total_length_override=0x1015,
+        total_length_override=0x1015 - start_address,  # program ends at 0x1015
     )
 
     print(header)
