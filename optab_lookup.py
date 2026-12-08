@@ -15,7 +15,7 @@ def lookup_mnemonic(mnemonic):
     clean_mnemonic = mnemonic.strip().upper()
     if clean_mnemonic.startswith('+'):
         clean_mnemonic = clean_mnemonic[1:]
-    
+
 
     if clean_mnemonic in OPTAB:
         opcode = OPTAB[clean_mnemonic]["opcode"]
@@ -30,7 +30,7 @@ def lookup_mnemonic(mnemonic):
 
 if __name__ == "__main__":
     print("--- SIC/XE OPTAB Lookup Simulation ---")
-    lookup_mnemonic("LDA")     
-    lookup_mnemonic("+JSUB")   
-    lookup_mnemonic("CLEAR")  
-    lookup_mnemonic("XYZ")    
+    lookup_mnemonic("LDA")
+    lookup_mnemonic("+JSUB")
+    lookup_mnemonic("CLEAR")
+    lookup_mnemonic("XYZ")

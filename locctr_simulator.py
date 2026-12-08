@@ -15,7 +15,7 @@ def main():
     for line in lines:
         if not line.strip() or line.strip().startswith('.'):
             continue
-        
+
         if line[0] == ' ' or line[0] == '\t':
             parts = line.split()
             label = ""
@@ -31,9 +31,9 @@ def main():
             LOCCTR = int(operand, 16)
             print(f"{hex(LOCCTR)[2:].upper():<10} {label:<11} {opcode:<11} {operand}")
             continue
-        
+
         current_address = LOCCTR
-        
+
         if opcode == "RESW":
             LOCCTR += int(operand) * 3
         elif opcode == "RESB":
@@ -44,10 +44,12 @@ def main():
             if operand.startswith("C'") and operand.endswith("'"):
                 chars = operand[2:-1]
                 LOCCTR += len(chars)
+            elif operand.startswith("X'") and operand.endswith("'"):
+                LOCCTR += len(operand[2:-1]) // 2
         elif opcode == "END":
-            pass 
+            pass
         else:
-            LOCCTR += 3 
+            LOCCTR += 4 if opcode.startswith("+") else 3
         hex_address = hex(current_address)[2:].upper().zfill(4)
         print(f"{hex_address:<10} {label:<11} {opcode:<11} {operand}")
 
