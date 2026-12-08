@@ -1,4 +1,4 @@
-MEMORY = ["XX"] * 0x2000
+MEMORY = ["XX"] * 0x4000  # 16 KB, same as sic_xe_system_handler.py
 
 
 def process_header(line):
